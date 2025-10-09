@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ contact.name if contact else 'السيرة الذاتية' }} - Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <div class="music-player">
+        <button id="musicToggle" class="music-btn">
+            <i class="fas fa-music"></i>
+        </button>
+        <audio id="bgMusic" loop>
+            <source src="{{ url_for('static', filename='audio/ambient.mp3') }}" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <nav class="navbar glass-effect">
+        <div class="container">
+            <div class="nav-brand">
+                <h2 class="gradient-text">{{ contact.name if contact else 'عبدالعزيز القديمي' }}</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">الرئيسية</a></li>
+                <li><a href="#about" class="nav-link">عني</a></li>
+                <li><a href="#education" class="nav-link">التعليم</a></li>
+                <li><a href="#projects" class="nav-link">المشاريع</a></li>
+                <li><a href="#skills" class="nav-link">المهارات</a></li>
+                <li><a href="#contact" class="nav-link">اتصل بي</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up">
+                <div class="hero-3d-wrapper">
+                    <div class="avatar-3d">
+                        <div class="avatar-circle"></div>
+                    </div>
+                </div>
+                <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
+                    {{ contact.name if contact else 'عبدالعزيز محمد القديمي' }}
+                </h1>
+                <p class="hero-subtitle gradient-text" data-aos="fade-up" data-aos-delay="400">
+                    مطور برمجيات متخصص في الذكاء الاصطناعي
+                </p>
+                <div class="hero-buttons" data-aos="fade-up" data-aos-delay="600">
+                    <a href="#projects" class="btn btn-primary">
+                        <span>استكشف أعمالي</span>
+                        <i class="fas fa-arrow-down"></i>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <span>تواصل معي</span>
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+                <div class="social-links" data-aos="fade-up" data-aos-delay="800">
+                    <a href="mailto:{{ contact.email if contact else 'eng7mi@gmail.com' }}" class="social-link" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="tel:{{ contact.phone if contact else '771442176' }}" class="social-link" title="Phone">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                    <a href="https://github.com/Alqudimi" class="social-link" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/abdulaziz-alqudimi-09020037a" class="social-link" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span class="gradient-text">الملخص الاحترافي</span>
+            </h2>
+            <div class="about-content glass-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-3d-border"></div>
+                <p class="about-text">
+                    {{ summary.content if summary else 'مطور برمجيات متخصص في الذكاء الاصطناعي، أمتلك خبرة عملية مثبتة في تصميم وتطوير حلول تقنية متكاملة من الفكرة إلى التنفيذ. أبرع في مجالات معالجة اللغات الطبيعية (NLP) والرؤية الحاسوبية (Computer Vision)، مع سجل حافل بالمشاريع التي تشمل بناء منصات تدريب نماذج لغوية، وتطوير أنظمة ذكية متقدمة.' }}
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span class="gradient-text">التعليم</span>
+            </h2>
+            <div class="timeline">
+                {% if education %}
+                    {% for edu in education %}
+                    <div class="timeline-item glass-card" data-aos="fade-right" data-aos-delay="{{ loop.index * 100 }}">
+                        <div class="card-3d-border"></div>
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-title">{{ edu.degree }}</h3>
+                            {% if edu.field %}<p class="timeline-field">{{ edu.field }}</p>{% endif %}
+                            <p class="timeline-institution"><i class="fas fa-university"></i> {{ edu.institution }}</p>
+                            {% if edu.year %}<p class="timeline-year"><i class="fas fa-calendar"></i> {{ edu.year }}</p>{% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="timeline-item glass-card" data-aos="fade-right">
+                        <div class="card-3d-border"></div>
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-title">طالب جامعي - السنة الثالثة</h3>
+                            <p class="timeline-field">الذكاء الاصطناعي</p>
+                            <p class="timeline-institution"><i class="fas fa-university"></i> جامعة الأزاري</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span class="gradient-text">المشاريع</span>
+            </h2>
+            <div class="projects-grid">
+                {% if projects %}
+                    {% for project in projects %}
+                    <div class="project-card glass-card" data-aos="zoom-in" data-aos-delay="{{ loop.index * 100 }}">
+                        <div class="card-3d-border"></div>
+                        <div class="project-header">
+                            <div class="project-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3 class="project-title">{{ project.title }}</h3>
+                        </div>
+                        <p class="project-description">{{ project.description }}</p>
+                        <div class="project-tech">
+                            <strong><i class="fas fa-tools"></i> التقنيات:</strong>
+                            <p>{{ project.technologies }}</p>
+                        </div>
+                        {% if project.features %}
+                        <div class="project-features">
+                            <strong><i class="fas fa-star"></i> الميزات:</strong>
+                            <p>{{ project.features }}</p>
+                        </div>
+                        {% endif %}
+                        {% if project.role %}
+                        <div class="project-role">
+                            <strong><i class="fas fa-user-tie"></i> دوري:</strong>
+                            <p>{{ project.role }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span class="gradient-text">المهارات التقنية</span>
+            </h2>
+            <div class="skills-grid">
+                {% if skills %}
+                    {% for skill in skills %}
+                    <div class="skill-category glass-card" data-aos="flip-left" data-aos-delay="{{ loop.index * 100 }}">
+                        <div class="card-3d-border"></div>
+                        <h3 class="skill-category-title">
+                            <i class="fas fa-layer-group"></i>
+                            {{ skill.category_name }}
+                        </h3>
+                        <div class="skill-tags">
+                            {{ skill.skills }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span class="gradient-text">تواصل معي</span>
+            </h2>
+            <div class="contact-content" data-aos="fade-up" data-aos-delay="200">
+                <div class="contact-info glass-card">
+                    <div class="card-3d-border"></div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>البريد الإلكتروني</h4>
+                            <p>{{ contact.email if contact else 'eng7mi@gmail.com' }}</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>الهاتف</h4>
+                            <p dir="ltr">{{ contact.phone if contact else '771442176' }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer glass-effect">
+        <div class="container">
+            <p>&copy; 2025 {{ contact.name if contact else 'عبدالعزيز القديمي' }}. جميع الحقوق محفوظة.</p>
+            <p class="footer-admin">
+                <a href="{{ url_for('admin_login') }}" class="admin-link">
+                    <i class="fas fa-lock"></i> لوحة التحكم
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

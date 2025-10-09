@@ -1,0 +1,6 @@
+flask
+flask-core
+flask-login
+flask-wtf
+flask-sqlalchemy
+python-dotenv
